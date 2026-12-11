@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HOME -->
+  <div class="app page active" id="home">
+    <div class="text-container">
+      <div class="text" id="typeHome"></div>
+      <button class="btn" data-go="letter">Next</button>
+    </div>
+  </div>
+
+  <!-- LETTER -->
+  <div class="app page" id="letter">
+    <div class="title" id="typeLetter"></div>
+    <img class="floating-img" src="img/letter.png" alt="letter" />
+    <div>
+      <button class="btn" data-go="home">Go Back</button>
+      <button class="btn" data-go="the-birthday-letter">Open It</button>
+    </div>
+  </div>
+
+  <!-- THE BIRTHDAY LETTER -->
+  <div class="app page" id="the-birthday-letter">
+    <div class="paper">
+      <div class="letter">
+        <p>Hi, happy birthday!</p>
+        <p>
+          u’re so amazing. u passed one more chapter in ur life. ik u can do it bcs i
+          believe in you. see, you did it. i’m so proud of you. stay alive please, we need
+          to catch up and celebrate our bday party in person. i miss you so much (hope you
+          feel the same way). i’m still waiting your latest update, jut hit me through dm.
+          u know exactly where to find me.
+        </p>
+        <p>
+          once more, enjoy ur new journey. hope Allah bless you and let happiness comes to
+          you in every single seconds.
+        </p>
+        <p style="text-align:right">with love,</p>
+        <p style="text-align:right">ripall</p>
+      </div>
+    </div>
+
+    <div class="title"><p>needs more?</p></div>
+
+    <div class="img-btn">
+      <button class="img-button" data-popup="img/thanks-letter.jpg">
+        <img src="img/letter2.png" alt="letter" class="img-small" />
+        <span class="btn-text">thanks</span>
+      </button>
+      <button class="img-button" data-popup="img/sorry-letter.jpg">
+        <img src="img/letter2.png" alt="letter" class="img-small" />
+        <span class="btn-text">sorry</span>
+      </button>
+    </div>
+
+    <div class="img-btn">
+      <button class="img-button" data-popup="img/happy-letter.jpg">
+        <img src="img/letter2.png" alt="letter" class="img-small" />
+        <span class="btn-text">happy</span>
+      </button>
+      <button class="img-button" data-popup="img/sad-letter.jpg">
+        <img src="img/letter2.png" alt="letter" class="img-small" />
+        <span class="btn-text">sad</span>
+      </button>
+    </div>
+
+    <button class="btn" data-go="home">That's It!</button>
+  </div>
+
+  <!-- POPUP -->
+  <div class="popup-overlay" id="popup" style="display:none">
+    <div class="popup-content">
+      <img src="" alt="Popup" class="popup-image" id="popupImg" />
+      <button class="close-btn" id="closeBtn">X</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
