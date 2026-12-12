@@ -6,11 +6,27 @@
   <title>Happy Birthday</title>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="player.css" />
+  <link rel="stylesheet" href="extra.css" />
 </head>
-<body>
+<body class="locked">
+
+  <!-- GATE (PASSWORD) -->
+  <div class="app page active" id="gate">
+    <div class="gate-box">
+      <img class="floating-img" src="img/letter.png" alt="letter" />
+      <div class="title">psst... password dulu yaa 🔒</div>
+      <div class="pw-row">
+        <input id="pwInput" type="password" placeholder="ketik password..." autocomplete="off" autocapitalize="off" spellcheck="false" />
+        <button class="pw-eye" id="pwEye" type="button" aria-label="Lihat password">👁</button>
+      </div>
+      <div class="pw-msg" id="pwMsg"></div>
+      <button class="btn" id="pwBtn" type="button">Buka</button>
+    </div>
+  </div>
 
   <!-- HOME -->
-  <div class="app page active" id="home">
+  <div class="app page" id="home">
     <div class="text-container">
       <div class="text" id="typeHome"></div>
       <button class="btn" data-go="letter">Next</button>
@@ -72,7 +88,75 @@
       </button>
     </div>
 
-    <button class="btn" data-go="home">That's It!</button>
+    <button class="btn" data-go="cute">That's It!</button>
+  </div>
+
+  <!-- SPECIAL PAGE: FOTO + GOMBALAN -->
+  <div class="app page" id="cute">
+    <div class="title">Special Page 🩷</div>
+    <p style="margin:6px 0 16px">kamu tuh lucu banget tau 🥹</p>
+
+    <div class="carousel" id="carousel">
+      <div class="track" id="track">
+
+        <!-- FOTO 1: ganti file img/foto1.jpg -->
+        <div class="slide"><div class="polaroid">
+          <div class="photo-frame"><span>📷 foto 1</span><img src="img/foto1.jpg" alt="foto 1" onerror="this.style.display='none'" /></div>
+          <div class="gombal">ehh tau enggaaa, ada sekitar 700 ribu kata di dunia ini, dan yang sedihnya pas lihat kamu aku ga bisa ber kata kata😳</div>
+        </div></div>
+
+        <!-- FOTO 2: ganti file img/foto2.jpg -->
+        <div class="slide"><div class="polaroid">
+          <div class="photo-frame"><span>📷 foto 2</span><img src="img/foto2.jpg" alt="foto 2" onerror="this.style.display='none'" /></div>
+          <div class="gombal">ternyataaa kosakata indonesia miskin banget ya, bayangin manis, lucu, imut, pinter, gemas, cantik bisa disingkat menjadi "kamu"🫢</div>
+        </div></div>
+
+        <!-- FOTO 3: ganti file img/foto3.jpg -->
+        <div class="slide"><div class="polaroid">
+          <div class="photo-frame"><span>📷 foto 3</span><img src="img/foto3.jpg" alt="foto 3" onerror="this.style.display='none'" /></div>
+          <div class="gombal">Issac newton menyatakan bahwa semua yang ada di bumi tertarik oleh gravitasi, namun entah kenapa aku hanya tertarik kepadamu</div>
+        </div></div>
+
+        <!-- FOTO 4: ganti file img/foto4.jpg -->
+        <div class="slide"><div class="polaroid">
+          <div class="photo-frame"><span>📷 foto 4</span><img src="img/foto4.jpg" alt="foto 4" onerror="this.style.display='none'" /></div>
+          <div class="gombal">Tauu engga kenapa aku selama ini chat kamu duluann? Karena kalo nunggu jodoh kelamaan</div>
+        </div></div>
+
+      </div>
+    </div>
+
+    <div class="c-ctrl">
+      <button class="c-arrow" id="cPrev" aria-label="Sebelumnya">‹</button>
+      <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+      <button class="c-arrow" id="cNext" aria-label="Berikutnya">›</button>
+    </div>
+
+    <div>
+      <button class="btn" data-go="the-birthday-letter">Go Back</button>
+      <button class="btn reveal-btn" id="toLetterBtn" data-go="special-letter">Letter for U 💌</button>
+    </div>
+  </div>
+
+  <!-- SPECIAL LETTER FOR U -->
+  <div class="app page" id="special-letter">
+    <div class="title">Letter for U 💌</div>
+    <p style="margin:6px 0 0">klik amplopnya yaa 🩷</p>
+
+    <div class="env-wrap">
+      <!-- ganti gambar: img/surat-1.jpg dan img/surat-2.jpg -->
+      <button class="img-button" data-popup="img/surat-1.jpg">
+        <img src="img/envelope.png" alt="surat 1" class="env-img" />
+        <span class="btn-text">for you 🩷</span>
+      </button>
+      <button class="img-button" data-popup="img/surat-2.jpg">
+        <img src="img/envelope.png" alt="surat 2" class="env-img" />
+        <span class="btn-text">for you too 💞</span>
+      </button>
+    </div>
+
+    <button class="btn" data-go="cute">Go Back</button>
+    <div class="credit">envelope art by @petalpxl</div>
   </div>
 
   <!-- POPUP -->
@@ -84,5 +168,7 @@
   </div>
 
   <script src="script.js"></script>
+  <script src="player.js"></script>
+  <script src="extra.js"></script>
 </body>
 </html>

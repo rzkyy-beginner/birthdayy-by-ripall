@@ -1,0 +1,100 @@
+/* =========================================================
+   EXTRA: gate password, emoji jatuh, foto slider, letter for u
+   (file baru, tidak mengubah style.css)
+   ========================================================= */
+
+/* ---------- emoji berjatuhan ---------- */
+.fall-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 900; }
+.fall-item {
+  position: absolute;
+  top: 0;
+  will-change: transform, opacity;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+@keyframes fall {
+  0%   { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+  10%  { opacity: .9; }
+  85%  { opacity: .9; }
+  100% { transform: translate3d(var(--dx, 0px), 110vh, 0) rotate(var(--rot, 120deg)); opacity: 0; }
+}
+
+/* player disembunyikan sampai password benar */
+body.locked .mp { display: none; }
+
+/* popup gambar tinggi (surat) jangan keluar layar */
+.popup-image { max-height: 82vh; object-fit: contain; }
+
+/* ---------- gate password ---------- */
+.gate-box { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; max-width: 340px; }
+.pw-row { display: flex; align-items: center; gap: 8px; width: 100%; }
+#pwInput {
+  flex: 1; min-width: 0;
+  padding: 12px 14px;
+  font-family: inherit; font-size: 1.1rem;
+  color: #be5985; background: #fff;
+  border: 2px solid #ffc2e2; border-radius: 12px;
+  outline: none; text-align: center;
+}
+#pwInput::placeholder { color: #e3a7c3; }
+#pwInput:focus { border-color: #be5985; box-shadow: 0 0 0 3px rgba(190, 89, 133, .2); }
+.pw-eye {
+  flex: none; width: 46px; height: 46px;
+  border: 2px solid #ffc2e2; border-radius: 12px;
+  background: #fff; font-size: 1.1rem; cursor: pointer;
+}
+.pw-msg { min-height: 1.8em; font-size: 1.35rem; opacity: 0; }
+.pw-msg.show { animation: pwPop .45s ease forwards; }
+@keyframes pwPop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.1); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+#pwInput.shake { animation: pwShake .4s ease; }
+@keyframes pwShake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(6px); } }
+
+/* ---------- halaman foto ---------- */
+.carousel { width: min(86vw, 320px); overflow: hidden; border-radius: 18px; }
+.track { display: flex; transition: transform .45s ease; }
+.slide { flex: 0 0 100%; box-sizing: border-box; padding: 4px; }
+.polaroid {
+  background: #fff;
+  border: 2px solid #ffc2e2;
+  border-radius: 16px;
+  padding: 10px 10px 14px;
+  box-shadow: 0 8px 22px rgba(190, 89, 133, .28);
+}
+.photo-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 10px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffd9ef, #ffc2e2);
+  display: flex; align-items: center; justify-content: center;
+  color: #be5985; font-size: 1.1rem;
+}
+.photo-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.gombal { margin: 12px 4px 0; font-size: 1rem; line-height: 1.35; min-height: 6.2em; display: flex; align-items: center; justify-content: center; }
+
+.c-ctrl { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 14px; }
+.c-arrow {
+  width: 46px; height: 46px; border-radius: 50%;
+  border: none; background: #be5985; color: #fff;
+  font-family: inherit; font-size: 1.5rem; line-height: 1; cursor: pointer;
+  box-shadow: 0 4px 10px rgba(190, 89, 133, .4);
+}
+.c-arrow:hover { background: #9b456c; }
+.c-arrow:disabled { opacity: .35; cursor: default; }
+.dots { display: flex; gap: 8px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: #ffc2e2; transition: .3s; }
+.dot.on { background: #be5985; transform: scale(1.3); }
+
+.reveal-btn { visibility: hidden; opacity: 0; transition: opacity .6s ease; }
+.reveal-btn.show { visibility: visible; opacity: 1; animation: floatAnimation 2.5s ease-in-out infinite; }
+
+/* ---------- letter for u ---------- */
+.env-img { width: 130px; height: auto; border-radius: 14px; image-rendering: pixelated; box-shadow: 0 6px 16px rgba(190, 89, 133, .3); }
+.env-wrap { display: flex; justify-content: center; gap: 28px; margin: 18px 0 6px; flex-wrap: wrap; }
+.env-wrap .img-button { animation: floatAnimation 3s ease-in-out infinite; }
+.env-wrap .img-button:nth-child(2) { animation-delay: .8s; }
+.env-wrap .btn-text { font-size: 1rem; margin-top: 8px; }
+.credit { font-size: .7rem; opacity: .6; margin-top: 4px; }
+
+@media (max-width: 768px) { .env-img { width: 110px; } }
